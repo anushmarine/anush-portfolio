@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anush S. K. — Marine Biology &amp; Coastal Ecosystem Researcher</title>
+  <meta name="description" content="Ocean-themed scientific portfolio of Anush S. K., M.Sc. Marine Biology student at Madurai Kamaraj University, PADI Certified Open Water Diver, specializing in Seagrass Ecology, Coral Restoration, and Coastal Biodiversity." />
+  <meta property="og:title" content="Anush S. K. — Marine Biology Portfolio" />
+  <meta property="og:description" content="M.Sc. Marine Biology • Seagrass & Coral Ecology • PADI Certified Open Water Diver • Madurai Kamaraj University." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23031522'/%3E%3Cpath d='M10 36c8-10 16 10 24 0s16 10 20-2' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M10 46c8-8 16 8 24 0s16 8 20-2' fill='none' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Rising Bubbles & Bioluminescent Plankton Layer -->
+  <canvas id="oceanCanvas" aria-hidden="true"></canvas>
+  <!-- Depth-Responsive Marine Species Layer (0m → 120m) -->
+  <canvas id="depthSpeciesCanvas" aria-hidden="true"></canvas>
+  <div class="depth-vignette" aria-hidden="true"></div>
+  <div class="cursor-caustic" id="cursorCaustic" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-bar" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Live Dive Depth Meter + Active Zone Species HUD (Desktop Right Edge) -->
+  <aside class="depth-gauge" aria-hidden="true">
+    <span class="dg-cap">0m</span>
+    <div class="depth-track">
+      <div class="depth-ticks">
+        <i style="top:12.5%"></i>
+        <i style="top:29.2%"></i>
+        <i style="top:54.2%"></i>
+        <i style="top:79.2%"></i>
+      </div>
+      <div class="depth-fill" id="depthFill"></div>
+    </div>
+    <span class="dg-cap">120m</span>
+    <div class="depth-readout" id="depthValue">-0.0m // SURFACE</div>
+    <div class="depth-species-pill" id="depthSpecies">Seagrass &amp; Reef</div>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Anush S. K. Home">
+        <span class="brand-crest">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>
+            <path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0" stroke="#38bdf8" opacity="0.8"/>
+            <circle cx="12" cy="6.5" r="2.2" fill="#fbbf24" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ANUSH<span>.SK</span></span>
+          <span class="brand-sub">MARINE // BIOLOGY</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#profile" class="nav-link"><span class="nav-idx">01</span>Profile</a>
+        <a href="#research" class="nav-link"><span class="nav-idx">02</span>Ocean Focus</a>
+        <a href="#skills" class="nav-link"><span class="nav-idx">03</span>Lab &amp; Field</a>
+        <a href="#experience" class="nav-link"><span class="nav-idx">04</span>Research</a>
+        <a href="#education" class="nav-link"><span class="nav-idx">05</span>Education</a>
+        <a href="#contact" class="nav-link"><span class="nav-idx">06</span>Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./assets/Anush_SK_CV_Final.pdf" download class="btn btn-sm btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="resume-label">Download CV</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO OCEAN SCENE ==================== -->
+    <section class="hero" id="hero">
+      <!-- Animated Underwater Ocean Backdrop -->
+      <div class="hero-ocean-scene" aria-hidden="true">
+        <!-- Sunlit Coastal Seashore & Sky Horizon Band (Top 0m Surface) -->
+        <div class="seashore-horizon">
+          <div class="shore-sky"></div>
+          <div class="shore-sun"></div>
+          <svg class="shore-svg" viewBox="0 0 1440 180" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+                <stop offset="55%" stop-color="#d6a56b" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#926338" stop-opacity="0.45"/>
+              </linearGradient>
+              <linearGradient id="cliffShore" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#475569" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#1e3a4c" stop-opacity="0.78"/>
+              </linearGradient>
+            </defs>
+            <!-- Distant coastal islands / headlands -->
+            <path d="M0,118 C110,68 230,90 360,118 L360,140 L0,140 Z" fill="rgba(14,116,144,0.34)"/>
+            <path d="M1080,122 C1190,66 1320,76 1440,104 L1440,140 L1080,140 Z" fill="rgba(14,116,144,0.34)"/>
+            <!-- Left sandy beach & rocky shore -->
+            <path d="M0,98 C80,92 175,112 275,126 C320,132 370,134 420,138 L0,148 Z" fill="url(#sandGrad)"/>
+            <path d="M0,108 C55,96 112,118 175,134 L0,152 Z" fill="url(#cliffShore)"/>
+            <!-- Right rocky coastal headland & sandy cove -->
+            <path d="M1040,138 C1110,128 1190,112 1280,98 C1345,90 1395,94 1440,100 L1440,148 L1040,148 Z" fill="url(#sandGrad)"/>
+            <path d="M1240,134 C1310,112 1380,94 1440,106 L1440,152 L1240,152 Z" fill="url(#cliffShore)"/>
+            <!-- Coastal coconut palm silhouettes (Tamil Nadu / Gulf of Mannar shore!) -->
+            <g fill="rgba(15,61,62,0.52)">
+              <path d="M62,102 Q72,72 86,52" stroke="rgba(120,80,48,0.5)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M86,52 C68,42 54,48 48,58 C62,54 74,52 86,52 Z"/>
+              <path d="M86,52 C74,36 62,32 52,36 C66,40 76,46 86,52 Z"/>
+              <path d="M86,52 C96,34 110,32 120,40 C106,42 96,46 86,52 Z"/>
+              <path d="M86,52 C104,48 116,58 122,70 C108,60 96,56 86,52 Z"/>
+            </g>
+            <!-- Gently lapping sea-foam surf line (0m sea level) -->
+            <path class="surf-line" d="M0,138 C180,126 360,150 560,136 C760,122 960,148 1180,136 C1300,128 1380,138 1440,134 L1440,148 C1340,154 1180,144 960,156 C760,166 560,144 360,156 C180,166 80,148 0,150 Z" fill="rgba(236,254,255,0.42)"/>
+            <path d="M0,146 C220,138 420,158 680,144 C940,132 1180,156 1440,142 L1440,180 L0,180 Z" fill="rgba(6,182,212,0.42)"/>
+          </svg>
+        </div>
+
+        <div class="ocean-surface-glow"></div>
+        <div class="caustic-web"></div>
+        <div class="surface-ripples"></div>
+        <div class="sunbeams">
+          <span class="ray ray-1"></span>
+          <span class="ray ray-2"></span>
+          <span class="ray ray-3"></span>
+          <span class="ray ray-4"></span>
+          <span class="ray ray-5"></span>
+        </div>
+        <!-- Futuristic Subtle Sonar Grid Overlay -->
+        <div class="hud-ocean-grid"></div>
+        <!-- Animated Realistic Reef Fish, Clownfish, Tangs & Gliding Turtle -->
+        <canvas id="fishCanvas"></canvas>
+        <!-- Lush Detailed Multi-Layer Coral Reef, Kelp & Seagrass Seabed -->
+        <svg class="hero-seabed" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="reefFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b6a88" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#063e56" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="reefMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#085670" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#053850" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="reefNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a5f70" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#07445e" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="grassBright" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#064e3b"/>
+              <stop offset="50%" stop-color="#0d9488"/>
+              <stop offset="100%" stop-color="#5eead4"/>
+            </linearGradient>
+            <linearGradient id="kelpGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#044743"/>
+              <stop offset="48%" stop-color="#0f766e"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+            <linearGradient id="kelpLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#065f46" stop-opacity="0.82"/>
+            </linearGradient>
+            <linearGradient id="stagCoral" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#9a3412"/>
+              <stop offset="55%" stop-color="#ea580c"/>
+              <stop offset="100%" stop-color="#fdba74"/>
+            </linearGradient>
+            <linearGradient id="blueCoral" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#0c4a6e"/>
+              <stop offset="60%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#a5f3fc"/>
+            </linearGradient>
+            <linearGradient id="pinkFan" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#831843"/>
+              <stop offset="65%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#fbcfe8"/>
+            </linearGradient>
+            <linearGradient id="brainCoral" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5eead4"/>
+              <stop offset="100%" stop-color="#0e7490"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Distant sunlit reef ridge -->
+          <path d="M0,268 C140,190 290,248 450,202 C610,156 760,224 940,188 C1110,154 1280,214 1440,178 L1440,380 L0,380 Z" fill="url(#reefFar)"/>
+
+          <!-- Midground undulating reef slope -->
+          <path d="M0,292 C190,248 390,304 590,270 C790,236 1010,296 1220,256 C1330,238 1400,254 1440,262 L1440,380 L0,380 Z" fill="url(#reefMid)"/>
+
+          <!-- Detailed Staghorn & Fan Corals (Left & Right Clusters) -->
+          <g fill="url(#stagCoral)" opacity="0.88">
+            <path d="M188,308 C184,274 166,248 146,232 C164,240 176,252 184,268 C180,236 184,204 196,182 C200,212 198,240 198,266 C210,244 228,226 248,216 C228,238 214,262 208,292 L212,316 Z"/>
+            <path d="M1238,302 C1232,268 1214,244 1196,228 C1214,236 1226,248 1234,262 C1230,232 1234,202 1246,180 C1250,208 1248,236 1248,260 C1260,238 1278,222 1296,214 C1278,236 1264,260 1258,288 L1260,312 Z"/>
+          </g>
+          <g fill="url(#blueCoral)" opacity="0.86">
+            <path d="M262,314 C258,286 244,264 228,250 C244,256 254,266 260,280 C258,256 262,232 272,216 C274,238 272,260 272,278 C282,260 294,248 308,240 C294,258 282,278 278,302 L280,320 Z"/>
+            <path d="M1156,308 C1150,278 1134,256 1118,240 C1134,248 1146,260 1152,274 C1148,246 1152,220 1164,202 C1168,228 1166,252 1166,272 C1176,254 1192,238 1208,230 C1192,250 1178,272 1174,296 L1176,314 Z"/>
+          </g>
+          <g fill="url(#pinkFan)" opacity="0.72">
+            <path d="M1076,304 C1054,274 1044,244 1052,216 C1064,236 1072,254 1078,272 C1078,244 1084,218 1096,202 C1098,228 1094,252 1092,272 C1104,254 1118,238 1132,230 C1118,254 1104,280 1094,308 Z"/>
+            <path d="M402,316 C384,292 376,268 382,246 C392,262 398,276 402,290 C402,268 406,246 416,232 C418,254 414,274 412,290 C422,276 432,262 444,256 C432,276 420,296 414,318 Z"/>
+          </g>
+
+          <!-- Textured Dome/Brain Coral Mounds -->
+          <g opacity="0.82">
+            <ellipse cx="520" cy="306" rx="46" ry="26" fill="url(#brainCoral)"/>
+            <path d="M484,302 Q502,288 520,300 T554,298" fill="none" stroke="rgba(4,47,46,0.45)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M490,312 Q512,296 536,308" fill="none" stroke="rgba(4,47,46,0.38)" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="928" cy="304" rx="52" ry="28" fill="url(#brainCoral)"/>
+            <path d="M888,300 Q912,284 934,298 T970,296" fill="none" stroke="rgba(4,47,46,0.45)" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Foreground seabed ridge -->
+          <path d="M0,314 C180,282 370,326 570,300 C780,272 990,324 1200,292 C1315,274 1390,286 1440,294 L1440,380 L0,380 Z" fill="url(#reefNear)"/>
+
+          <!-- Tall Swaying Kelp Fronds with Individual Leaves (Left & Right Framing) -->
+          <g class="seagrass-group sway-a">
+            <!-- Left Kelp Stalk 1 -->
+            <path d="M62,334 Q42,240 66,145 T58,64" fill="none" stroke="url(#kelpGrad)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56,280 C30,272 16,254 22,238 C38,248 48,262 56,280 Z" fill="url(#kelpLeaf)"/>
+            <path d="M54,242 C82,232 98,212 92,196 C74,208 62,222 54,242 Z" fill="url(#kelpLeaf)"/>
+            <path d="M58,200 C30,188 18,170 24,154 C42,166 50,180 58,200 Z" fill="url(#kelpLeaf)"/>
+            <path d="M62,158 C88,148 102,128 96,112 C80,124 68,138 62,158 Z" fill="url(#kelpLeaf)"/>
+            <path d="M60,118 C34,108 24,92 30,76 C44,88 52,102 60,118 Z" fill="url(#kelpLeaf)"/>
+
+            <!-- Right Kelp Stalk 1 -->
+            <path d="M1372,330 Q1394,232 1368,138 T1376,56" fill="none" stroke="url(#kelpGrad)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M1378,274 C1406,264 1420,246 1412,228 C1396,240 1386,254 1378,274 Z" fill="url(#kelpLeaf)"/>
+            <path d="M1380,232 C1352,222 1336,204 1344,186 C1362,198 1372,212 1380,232 Z" fill="url(#kelpLeaf)"/>
+            <path d="M1374,188 C1404,176 1416,158 1408,142 C1392,154 1382,168 1374,188 Z" fill="url(#kelpLeaf)"/>
+            <path d="M1370,144 C1344,132 1330,114 1338,98 C1354,110 1364,124 1370,144 Z" fill="url(#kelpLeaf)"/>
+            <path d="M1374,102 C1400,90 1410,74 1404,58 C1388,70 1380,86 1374,102 Z" fill="url(#kelpLeaf)"/>
+          </g>
+
+          <!-- Lush Seagrass Meadow Tufts -->
+          <g class="seagrass-group sway-b" stroke="url(#grassBright)" fill="none" stroke-linecap="round">
+            <path d="M96,332 Q80,270 104,210" stroke-width="5"/>
+            <path d="M114,335 Q134,264 110,196" stroke-width="4.2"/>
+            <path d="M134,332 Q152,276 138,224" stroke-width="4"/>
+            <path d="M320,324 Q304,274 326,222" stroke-width="4.2"/>
+            <path d="M340,326 Q360,266 340,210" stroke-width="4"/>
+            <path d="M358,326 Q374,282 362,240" stroke-width="3.6"/>
+            <path d="M624,316 Q608,266 632,216" stroke-width="4.2"/>
+            <path d="M644,318 Q664,258 644,204" stroke-width="3.8"/>
+            <path d="M664,318 Q678,274 666,232" stroke-width="3.4"/>
+            <path d="M978,324 Q962,272 986,220" stroke-width="4.4"/>
+            <path d="M998,326 Q1018,264 998,208" stroke-width="4"/>
+            <path d="M1018,324 Q1034,278 1022,236" stroke-width="3.6"/>
+            <path d="M1308,326 Q1292,268 1316,208" stroke-width="4.8"/>
+            <path d="M1328,328 Q1348,262 1326,196" stroke-width="4.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>M.SC. MARINE BIOLOGY // MKU · 2025–2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            ANUSH<br />
+            <span class="gradient-text">S. K.</span>
+          </h1>
+
+          <div class="hero-role">
+            <span class="role-prefix">FOCUS //</span>
+            <span class="typewriter" id="typewriter">Marine Biologist (M.Sc.)</span>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            Exploring coastal ecosystems from the <strong>seagrass meadows of the Gulf of Mannar</strong> to coral restoration and marine biodiversity. <strong>PADI-certified Open Water Diver</strong> at the Department of Marine and Coastal Studies, Madurai Kamaraj University.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#research" class="btn btn-primary">
+              <span>Explore Ocean Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/anush-s-k-726a11299" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <button type="button" class="btn btn-ghost copy-btn" data-copy="anushsk1@gmail.com" data-label="Email copied!">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Madurai &amp; Chennai, TN
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              EN · TA · ML
+            </span>
+            <span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              PADI Open Water Diver
+            </span>
+          </div>
+        </div>
+
+        <!-- Researcher Telemetry Card -->
+        <div class="explorer-card">
+          <span class="hud-corner tl" aria-hidden="true"></span>
+          <span class="hud-corner tr" aria-hidden="true"></span>
+          <span class="hud-corner bl" aria-hidden="true"></span>
+          <span class="hud-corner br" aria-hidden="true"></span>
+          <span class="sonar-sweep" aria-hidden="true"></span>
+          <div class="explorer-top">
+            <span>BIO-TELEMETRY // MKU-DMCS</span>
+            <span class="explorer-tag">ONLINE</span>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="avatar-orbit">
+              <svg class="orbit-ring" viewBox="0 0 130 130" aria-hidden="true">
+                <circle cx="65" cy="65" r="60" fill="none" stroke="url(#oceanRing)" stroke-width="1.6" stroke-dasharray="18 10 6 10"/>
+                <defs>
+                  <linearGradient id="oceanRing" x1="0" y1="0" x2="130" y2="130">
+                    <stop stop-color="#2dd4bf"/>
+                    <stop offset="0.5" stop-color="#38bdf8"/>
+                    <stop offset="1" stop-color="#fbbf24"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="avatar-photo">
+                <img src="./assets/anush-portrait.jpg" alt="Portrait of Anush S. K., Marine Biology researcher" width="1085" height="1356" />
+              </div>
+            </div>
+            <div class="avatar-info">
+              <h2>Anush S. K.</h2>
+              <p>M.Sc., Marine Biology</p>
+              <div class="avatar-badges">
+                <span class="mini-badge">NCCR Intern</span>
+                <span class="mini-badge amber">ICCD Vol.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="padi-banner">
+            <div class="padi-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><circle cx="12" cy="6.2" r="2.2"/></svg>
+            </div>
+            <div class="padi-text">
+              <small>Certification</small>
+              <strong>PADI Certified Open Water Diver</strong>
+            </div>
+          </div>
+
+          <div class="telemetry-wave">
+            <div class="telemetry-label">
+              <span>TRANSECT // COASTAL SURVEY</span>
+              <span class="live">● SEAGRASS · CORAL</span>
+            </div>
+            <svg viewBox="0 0 360 50" role="img" aria-label="Decorative ocean wave telemetry graph">
+              <defs>
+                <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,30 C45,8 90,46 135,24 C180,4 225,44 270,22 C315,6 340,28 360,20 L360,50 L0,50 Z" fill="url(#waveArea)"/>
+              <path class="wave-stroke" d="M0,30 C45,8 90,46 135,24 C180,4 225,44 270,22 C315,6 340,28 360,20" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M0,36 C55,20 110,48 165,30 C220,14 275,46 360,28" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.65"/>
+              <circle cx="135" cy="24" r="3.4" fill="#fbbf24"/>
+              <circle cx="270" cy="22" r="3.4" fill="#5eead4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Wave Transition -->
+      <svg class="hero-wave-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C260,82 520,2 820,42 C1080,76 1280,22 1440,38 L1440,80 L0,80 Z" fill="rgba(45,212,191,0.12)"/>
+        <path d="M0,54 C300,20 620,82 940,46 C1180,20 1340,56 1440,48 L1440,80 L0,80 Z" fill="#07445e"/>
+      </svg>
+    </section>
+
+    <!-- ==================== 01 PROFILE (0–15m: Mangroves, Seagrasses, Sea Lettuce, Sargassum & Shallow Benthos) ==================== -->
+    <section class="section depth-zone" id="profile" data-depth="0–15m">
+      <div class="depth-cliffs cliff-tier-1" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c1L" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#052f45" stop-opacity="0.92"/>
+              <stop offset="72%" stop-color="#084c66" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.16"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L72,0 C82,65 56,120 68,185 C82,248 96,295 88,370 C80,445 112,515 104,600 L0,600 Z" fill="url(#c1L)"/>
+          <path d="M0,40 L52,58 C62,140 42,215 62,310 C78,385 72,490 88,600" fill="none" stroke="rgba(125,249,255,0.22)" stroke-width="1.5"/>
+          <text x="12" y="28" class="cliff-m">0m</text>
+          <text x="12" y="300" class="cliff-m">-10m</text>
+          <text x="12" y="575" class="cliff-m">-15m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c1R" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#052f45" stop-opacity="0.92"/>
+              <stop offset="72%" stop-color="#084c66" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.16"/>
+            </linearGradient>
+          </defs>
+          <path d="M180,0 L114,0 C102,72 124,132 108,210 C92,285 96,355 102,430 C108,505 78,545 84,600 L180,600 Z" fill="url(#c1R)"/>
+          <path d="M180,60 L126,90 C112,185 130,270 112,380 C98,465 96,530 92,600" fill="none" stroke="rgba(125,249,255,0.2)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="zone-flora flora-shallow" aria-hidden="true">
+        <!-- Floating Sargassum canopy (top-left/right near surface) -->
+        <svg viewBox="0 0 280 90" class="flora-top-left">
+          <g fill="rgba(217,119,6,0.34)" stroke="rgba(251,191,36,0.36)" stroke-width="1.2">
+            <path d="M10,18 Q48,4 86,20 Q124,6 164,22" fill="none" stroke-width="2.6"/>
+            <ellipse cx="32" cy="18" rx="9" ry="4"/><ellipse cx="62" cy="12" rx="10" ry="4.5"/><ellipse cx="98" cy="22" rx="11" ry="4"/><ellipse cx="136" cy="16" rx="10" ry="4.5"/>
+            <circle cx="48" cy="24" r="3.4" fill="rgba(251,191,36,0.5)"/><circle cx="118" cy="28" r="3.2" fill="rgba(251,191,36,0.5)"/>
+          </g>
+        </svg>
+        <!-- Red, Black & White Mangroves + Seagrasses (Eelgrass, Turtle Grass, Surfgrass, Paddle Weed) + Sea Lettuce -->
+        <svg viewBox="0 0 380 240" class="flora-left">
+          <!-- Red Mangrove arching prop roots -->
+          <g stroke="rgba(180,83,9,0.48)" fill="none" stroke-width="3.6" stroke-linecap="round">
+            <path d="M26,240 Q32,182 54,154"/><path d="M50,240 Q52,190 56,154"/><path d="M78,240 Q74,186 58,154"/><path d="M102,240 Q88,196 60,154"/>
+            <path d="M56,154 L56,108"/>
+          </g>
+          <g fill="rgba(22,163,74,0.4)">
+            <ellipse cx="42" cy="108" rx="22" ry="12"/><ellipse cx="70" cy="102" rx="24" ry="13"/><ellipse cx="56" cy="90" rx="20" ry="11"/>
+          </g>
+          <!-- Black Mangrove pneumatophores -->
+          <g stroke="rgba(120,113,108,0.52)" stroke-width="3" stroke-linecap="round">
+            <line x1="122" y1="240" x2="122" y2="210"/><line x1="134" y1="240" x2="134" y2="206"/><line x1="146" y1="240" x2="146" y2="212"/>
+          </g>
+          <!-- Eelgrass, Turtle Grass & Surfgrass -->
+          <g fill="none" stroke="rgba(94,234,212,0.34)" stroke-linecap="round">
+            <path d="M170,240 Q154,174 176,112" stroke-width="5"/>
+            <path d="M192,240 Q212,168 188,96" stroke-width="4.4"/>
+            <path d="M214,240 Q232,178 214,124" stroke-width="4"/>
+          </g>
+          <!-- Paddle Weed (Halophila paired oval leaves) -->
+          <g stroke="rgba(52,211,153,0.48)" fill="rgba(52,211,153,0.34)" stroke-width="1.5">
+            <path d="M248,240 L248,200" fill="none"/><ellipse cx="238" cy="204" rx="9" ry="5" transform="rotate(-24 238 204)"/><ellipse cx="258" cy="204" rx="9" ry="5" transform="rotate(24 258 204)"/>
+            <path d="M278,240 L278,208" fill="none"/><ellipse cx="269" cy="212" rx="8" ry="4.5" transform="rotate(-22 269 212)"/><ellipse cx="287" cy="212" rx="8" ry="4.5" transform="rotate(22 287 212)"/>
+          </g>
+          <!-- Sea Lettuce (Ulva ruffled bright green) -->
+          <path d="M312,240 C296,222 308,198 324,206 C338,196 352,218 338,240 Z" fill="rgba(74,222,128,0.34)"/>
+          <!-- Sea Urchin -->
+          <g transform="translate(160,224)" stroke="rgba(168,85,247,0.52)" stroke-width="1.6">
+            <circle cx="0" cy="0" r="8" fill="rgba(88,28,135,0.52)"/>
+            <line x1="0" y1="0" x2="-15" y2="-10"/><line x1="0" y1="0" x2="-8" y2="-17"/><line x1="0" y1="0" x2="2" y2="-18"/><line x1="0" y1="0" x2="12" y2="-15"/><line x1="0" y1="0" x2="16" y2="-6"/>
+          </g>
+        </svg>
+
+        <svg viewBox="0 0 380 240" class="flora-right">
+          <!-- White Mangrove -->
+          <g stroke="rgba(148,163,184,0.42)" stroke-width="4" stroke-linecap="round"><line x1="330" y1="240" x2="330" y2="120"/></g>
+          <g fill="rgba(134,239,172,0.3)"><ellipse cx="316" cy="116" rx="22" ry="12"/><ellipse cx="344" cy="112" rx="20" ry="11"/><ellipse cx="330" cy="96" rx="22" ry="12"/></g>
+          <!-- Sea Anemone -->
+          <g stroke="rgba(244,114,182,0.46)" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M250,240 Q242,208 232,196"/><path d="M254,240 Q254,202 256,188"/><path d="M258,240 Q266,208 278,196"/><path d="M246,240 Q232,216 222,210"/>
+          </g>
+          <!-- Starfish -->
+          <path d="M188,204 L194,218 L210,220 L198,230 L202,244 L188,236 L174,244 L178,230 L166,220 L182,218 Z" fill="rgba(251,146,60,0.44)"/>
+          <!-- Fluted Clam -->
+          <path d="M114,240 C108,214 134,204 148,212 C162,220 156,238 148,240 Z" fill="rgba(56,189,248,0.32)" stroke="rgba(186,230,253,0.42)" stroke-width="1.4"/>
+          <!-- Crab -->
+          <g transform="translate(76,228)" fill="rgba(248,113,113,0.48)">
+            <ellipse cx="0" cy="0" rx="14" ry="8"/>
+            <path d="M-12,-4 Q-22,-16 -14,-18 Q-8,-12 -10,-4" fill="none" stroke="rgba(248,113,113,0.52)" stroke-width="2.5"/>
+            <path d="M12,-4 Q22,-16 14,-18 Q8,-12 10,-4" fill="none" stroke="rgba(248,113,113,0.52)" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">01 // Researcher Profile</div>
+          <h2 class="section-title">Bridging Underwater Fieldwork &amp; Coastal Science</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="glass-card profile-card reveal">
+            <p>
+              I am a motivated <strong>M.Sc. Marine Biology</strong> student at the <strong>Department of Marine and Coastal Studies, Madurai Kamaraj University</strong>, with a deep commitment to understanding and conserving tropical marine ecosystems.
+            </p>
+            <p>
+              My core interests span <strong>coral ecology, seaweed ecology, seagrass ecology, plankton studies, and coastal ecosystems</strong>. I bring practical experience across field-based environmental monitoring, snorkelling and biodiversity surveys, aquaculture practices, and wet-lab analytical techniques.
+            </p>
+            <p>
+              As a <strong>PADI-certified Open Water Diver</strong> with hands-on exposure to coastal and underwater environments — including internship research with the <strong>National Centre for Coastal Research (NCCR), Chennai</strong> — I am actively seeking research opportunities in <em>seagrass and coral biology</em>.
+            </p>
+          </div>
+
+          <div class="stat-stack reveal delay-1">
+            <div class="glass-card stat-card">
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><circle cx="12" cy="6.2" r="2.2"/></svg>
+              </div>
+              <div>
+                <h3>PADI Diver</h3>
+                <span>Certified Open Water Diver</span>
+              </div>
+            </div>
+
+            <div class="glass-card stat-card">
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <div>
+                <h3>NCCR Internship</h3>
+                <span>Seagrass Diversity · June 2026</span>
+              </div>
+            </div>
+
+            <div class="glass-card stat-card">
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+              </div>
+              <div>
+                <h3>ICCD Volunteer</h3>
+                <span>Gulf of Mannar · 2022–2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 OCEAN SCENES & RESEARCH FOCUS (15–35m: Kelp, Irish Moss, Coral, Lobster, Sea Cucumber, Nudibranch) ==================== -->
+    <section class="section depth-zone" id="research" data-depth="15–35m">
+      <div class="depth-cliffs cliff-tier-2" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c2L" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#04263a" stop-opacity="0.95"/>
+              <stop offset="75%" stop-color="#07445e" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L102,0 L94,95 L118,165 L104,255 L126,330 L110,430 L132,520 L122,600 L0,600 Z" fill="url(#c2L)"/>
+          <path d="M94,95 L62,118 M118,165 L78,192 M126,330 L84,358 M132,520 L92,542" stroke="rgba(125,249,255,0.24)" stroke-width="1.4" fill="none"/>
+          <text x="12" y="42" class="cliff-m">-18m</text>
+          <text x="12" y="308" class="cliff-m">-28m</text>
+          <text x="12" y="575" class="cliff-m">-35m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c2R" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#04263a" stop-opacity="0.95"/>
+              <stop offset="75%" stop-color="#07445e" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18"/>
+            </linearGradient>
+          </defs>
+          <path d="M180,0 L78,0 L86,95 L62,165 L76,255 L54,330 L70,430 L48,520 L58,600 L180,600 Z" fill="url(#c2R)"/>
+          <path d="M86,95 L118,118 M62,165 L102,192 M54,330 L96,358 M48,520 L88,542" stroke="rgba(125,249,255,0.22)" stroke-width="1.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="zone-flora flora-reef" aria-hidden="true">
+        <svg viewBox="0 0 360 260" class="flora-left">
+          <!-- Kelp Frond -->
+          <path d="M40,260 Q18,175 46,95 T40,28" fill="none" stroke="rgba(45,212,191,0.36)" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M36,210 C8,200 2,182 8,166 C24,178 32,192 36,210 Z" fill="rgba(52,211,153,0.28)"/>
+          <path d="M36,166 C66,154 78,136 72,118 C54,132 42,148 36,166 Z" fill="rgba(45,212,191,0.28)"/>
+          <path d="M42,122 C14,112 6,94 12,78 C28,90 36,106 42,122 Z" fill="rgba(52,211,153,0.24)"/>
+          <!-- Staghorn Coral -->
+          <path d="M126,260 C122,220 106,196 90,180 C106,188 118,202 124,218 C122,190 126,164 136,144 C138,170 136,194 136,216 C146,198 160,182 174,174 C160,194 148,216 144,244 Z" fill="rgba(251,146,60,0.26)"/>
+          <!-- Irish Moss (Chondrus crispus) -->
+          <path d="M214,260 C206,238 192,228 196,214 C208,224 214,236 218,244 C216,226 222,212 232,208 C230,226 224,240 224,260 Z" fill="rgba(192,132,252,0.34)"/>
+          <!-- Nudibranch (vivid sea slug) -->
+          <g transform="translate(282,248)">
+            <ellipse cx="0" cy="0" rx="22" ry="8" fill="rgba(244,114,182,0.48)"/>
+            <path d="M-14,-6 L-12,-14 M-4,-8 L-2,-16 M6,-8 L8,-15 M14,-5 L18,-12" stroke="rgba(251,191,36,0.58)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <svg viewBox="0 0 360 260" class="flora-right">
+          <!-- Blue Coral -->
+          <path d="M286,260 C282,220 266,194 248,176 C266,184 278,198 284,214 C282,184 286,158 296,138 C300,166 298,190 298,212 C310,192 324,176 340,168 C324,190 310,214 306,246 Z" fill="rgba(56,189,248,0.28)"/>
+          <!-- Pink Sea Fan -->
+          <path d="M212,260 C194,234 186,210 192,188 C202,204 208,218 212,232 C212,208 216,186 226,172 C228,194 224,214 222,232 C232,216 242,202 254,196 C242,216 230,238 224,260 Z" fill="rgba(244,114,182,0.24)"/>
+          <!-- Sea Cucumber -->
+          <rect x="64" y="238" width="52" height="16" rx="8" fill="rgba(161,98,7,0.42)"/>
+          <!-- Lobster silhouette -->
+          <g transform="translate(152,246)" fill="rgba(239,68,68,0.42)">
+            <ellipse cx="0" cy="0" rx="18" ry="6"/>
+            <path d="M-16,-2 Q-28,-12 -38,-8" fill="none" stroke="rgba(252,165,165,0.46)" stroke-width="1.6"/>
+            <path d="M16,-2 Q26,-10 34,-6" fill="none" stroke="rgba(239,68,68,0.48)" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">02 // Ocean Ecosystems &amp; Specialization</div>
+          <h2 class="section-title">Living Habitats I Study &amp; Protect</h2>
+          <p class="section-subtitle">
+            Dedicated to coastal conservation along India&rsquo;s Southeast coast — combining transect surveys, water-quality analysis, and underwater documentation.
+          </p>
+        </div>
+
+        <!-- Two Illustrated Animated Underwater Scene Cards -->
+        <div class="scene-grid">
+          <article class="scene-card scene-seagrass reveal">
+            <svg class="scene-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sgWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0ea5a4"/>
+                  <stop offset="35%" stop-color="#0b5563"/>
+                  <stop offset="85%" stop-color="#042636"/>
+                  <stop offset="100%" stop-color="#021520"/>
+                </linearGradient>
+                <radialGradient id="sgSun" cx="65%" cy="8%" r="55%">
+                  <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.55"/>
+                  <stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+                <linearGradient id="sgBlade" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#06302b"/>
+                  <stop offset="55%" stop-color="#0f766e"/>
+                  <stop offset="100%" stop-color="#5eead4"/>
+                </linearGradient>
+                <linearGradient id="sgSand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0b464a"/>
+                  <stop offset="100%" stop-color="#03161e"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#sgWater)"/>
+              <rect width="640" height="360" fill="url(#sgSun)"/>
+              <!-- Shimmering sun rays -->
+              <polygon points="360,0 440,0 320,300 220,300" fill="rgba(153,246,228,0.09)"/>
+              <polygon points="480,0 560,0 470,300 390,300" fill="rgba(186,230,253,0.07)"/>
+              <polygon points="210,0 265,0 130,300 75,300" fill="rgba(153,246,228,0.06)"/>
+              <!-- Sandy seabed -->
+              <path d="M0,258 Q160,235 320,255 T640,248 L640,360 L0,360 Z" fill="url(#sgSand)"/>
+              <!-- Swaying Seagrass Meadow -->
+              <g class="seagrass-group sway-a" stroke="url(#sgBlade)" fill="none" stroke-linecap="round">
+                <path d="M40,275 Q22,205 52,140" stroke-width="5.5"/>
+                <path d="M68,280 Q88,200 62,125" stroke-width="5"/>
+                <path d="M98,278 Q116,214 96,152" stroke-width="4.5"/>
+                <path d="M180,268 Q164,198 190,132" stroke-width="5"/>
+                <path d="M206,274 Q226,198 204,118" stroke-width="5.5"/>
+                <path d="M310,272 Q292,206 320,145" stroke-width="4.8"/>
+                <path d="M342,276 Q360,196 336,122" stroke-width="5.2"/>
+                <path d="M465,274 Q448,202 478,136" stroke-width="5.4"/>
+                <path d="M498,276 Q518,198 492,120" stroke-width="4.8"/>
+                <path d="M565,270 Q585,204 562,142" stroke-width="5"/>
+              </g>
+              <g class="seagrass-group sway-b" stroke="#2dd4bf" opacity="0.45" fill="none" stroke-linecap="round">
+                <path d="M135,280 Q122,225 148,170" stroke-width="4"/>
+                <path d="M258,270 Q274,218 256,162" stroke-width="4"/>
+                <path d="M398,274 Q382,216 408,162" stroke-width="4.2"/>
+                <path d="M530,274 Q514,216 538,160" stroke-width="4"/>
+              </g>
+              <!-- Tiny rising bubbles -->
+              <circle cx="152" cy="110" r="3" fill="rgba(240,253,250,0.45)"/>
+              <circle cx="388" cy="88" r="2.2" fill="rgba(240,253,250,0.5)"/>
+              <circle cx="512" cy="102" r="3.6" fill="rgba(240,253,250,0.35)"/>
+              <circle cx="295" cy="70" r="2.6" fill="rgba(240,253,250,0.4)"/>
+            </svg>
+            <div class="scene-content">
+              <span class="scene-tag">NCCR Internship · June 2026</span>
+              <h3>Seagrass Meadows &amp; Transect Surveys</h3>
+              <p>Assessing seagrass diversity at Munaikadu and Thonithurai along the South East Coast of India using quadrats and line intercept transects.</p>
+            </div>
+          </article>
+
+          <article class="scene-card scene-coral reveal delay-1">
+            <svg class="scene-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="crWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="40%" stop-color="#073758"/>
+                  <stop offset="85%" stop-color="#041c30"/>
+                  <stop offset="100%" stop-color="#020f1c"/>
+                </linearGradient>
+                <radialGradient id="crSun" cx="35%" cy="10%" r="58%">
+                  <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.5"/>
+                  <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+                <linearGradient id="coralAmber" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#7c2d12"/>
+                  <stop offset="65%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#fcd34d"/>
+                </linearGradient>
+                <linearGradient id="coralTeal" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#0c4a6e"/>
+                  <stop offset="70%" stop-color="#0ea5e9"/>
+                  <stop offset="100%" stop-color="#7dd3fc"/>
+                </linearGradient>
+                <linearGradient id="coralRose" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#4c1d3d"/>
+                  <stop offset="70%" stop-color="#be185d"/>
+                  <stop offset="100%" stop-color="#f9a8d4"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#crWater)"/>
+              <rect width="640" height="360" fill="url(#crSun)"/>
+              <polygon points="110,0 210,0 290,320 175,320" fill="rgba(186,230,253,0.08)"/>
+              <polygon points="290,0 370,0 480,320 385,320" fill="rgba(125,211,252,0.07)"/>
+              <!-- Reef ridge -->
+              <path d="M0,250 C140,220 280,268 440,234 C540,214 600,226 640,235 L640,360 L0,360 Z" fill="#04192a"/>
+              <!-- Branching staghorn corals -->
+              <g fill="url(#coralAmber)" opacity="0.82">
+                <path d="M128,270 C124,232 108,208 92,188 C108,196 120,210 128,224 C126,196 130,168 140,148 C142,174 140,198 140,220 C152,200 166,184 184,174 C166,196 154,218 150,248 L152,276 Z"/>
+              </g>
+              <g fill="url(#coralTeal)" opacity="0.85">
+                <path d="M476,262 C472,226 456,204 440,186 C454,192 466,204 474,218 C472,190 476,164 486,144 C488,170 486,194 486,214 C498,196 514,180 532,172 C514,192 502,216 496,248 L498,268 Z"/>
+              </g>
+              <!-- Soft fan coral -->
+              <g fill="url(#coralRose)" opacity="0.62">
+                <path d="M312,262 C290,236 278,206 286,178 C298,196 306,212 312,228 C312,202 318,178 330,162 C332,186 328,210 326,228 C338,212 350,198 364,190 C350,214 338,238 330,264 Z"/>
+              </g>
+              <!-- Tiny silhouettes of swimming reef fish -->
+              <g fill="#e0f2fe" opacity="0.65">
+                <path d="M235,112 q14,-8 26,0 q-12,8 -26,0 l-8,-5 l0,10 z"/>
+                <path d="M276,94 q12,-7 22,0 q-10,7 -22,0 l-7,-4 l0,8 z"/>
+                <path d="M315,120 q13,-7 24,0 q-11,7 -24,0 l-7,-4 l0,8 z"/>
+                <path d="M398,86 q15,-8 28,0 q-13,8 -28,0 l-8,-5 l0,10 z"/>
+              </g>
+              <circle cx="192" cy="82" r="2.8" fill="rgba(224,242,254,0.48)"/>
+              <circle cx="445" cy="110" r="2.4" fill="rgba(224,242,254,0.45)"/>
+              <circle cx="545" cy="76" r="3.4" fill="rgba(224,242,254,0.35)"/>
+            </svg>
+            <div class="scene-content">
+              <span class="scene-tag">Conservation &amp; Field Focus</span>
+              <h3>Coral Restoration &amp; Marine Biodiversity</h3>
+              <p>Researching reef resilience, mangrove ecosystems, and community-driven coastal conservation in the Gulf of Mannar region.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7 Core Research Interests -->
+        <div class="interests-wrap reveal">
+          <span class="interest-pill"><span class="ip-dot"></span>Seaweed Ecology</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Seagrass Ecology</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Seagrass Transplantation</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Coral Restoration</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Mangrove Ecology</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Marine Biodiversity</span>
+          <span class="interest-pill"><span class="ip-dot"></span>Coastal Ecosystem Conservation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 LAB & FIELD CAPABILITIES ==================== -->
+    <section class="section depth-zone" id="skills" data-depth="35–65m">
+      <div class="depth-cliffs cliff-tier-3" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c3L" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#031e30" stop-opacity="0.96"/>
+              <stop offset="78%" stop-color="#063954" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#2ef2e2" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L120,0 L110,120 L134,205 L118,315 L142,410 L126,510 L144,600 L0,600 Z" fill="url(#c3L)"/>
+          <path d="M110,120 L70,148 M134,205 L82,240 M142,410 L90,446" stroke="rgba(94,234,212,0.26)" stroke-width="1.4" fill="none"/>
+          <text x="12" y="42" class="cliff-m">-40m</text>
+          <text x="12" y="308" class="cliff-m">-52m</text>
+          <text x="12" y="575" class="cliff-m">-65m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c3R" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#031e30" stop-opacity="0.96"/>
+              <stop offset="78%" stop-color="#063954" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#2ef2e2" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <path d="M180,0 L60,0 L70,120 L46,205 L62,315 L38,410 L54,510 L36,600 L180,600 Z" fill="url(#c3R)"/>
+          <path d="M70,120 L110,148 M46,205 L98,240 M38,410 L90,446" stroke="rgba(94,234,212,0.22)" stroke-width="1.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="zone-flora flora-sponge" aria-hidden="true">
+        <svg viewBox="0 0 260 240" class="flora-left">
+          <!-- Deep Red Algae (Rhodophyta) -->
+          <path d="M48,240 C36,204 18,184 12,158 C28,172 38,188 46,206 C44,174 48,144 60,118 C64,148 60,178 58,204 C72,182 88,164 106,154 C90,178 76,206 68,240 Z" fill="rgba(244,63,94,0.18)"/>
+          <!-- Barrel Sponge -->
+          <path d="M126,240 L118,182 Q144,166 170,182 L162,240 Z" fill="rgba(167,139,250,0.16)"/>
+          <ellipse cx="144" cy="182" rx="26" ry="8" fill="rgba(196,181,253,0.18)"/>
+        </svg>
+        <svg viewBox="0 0 260 240" class="flora-right">
+          <!-- Deep Gorgonian Sea Fan -->
+          <path d="M210,240 C186,204 176,168 186,134 C200,158 208,180 212,202 C214,168 222,136 236,116 C238,148 232,178 230,202 C244,180 258,162 272,152 C256,180 240,210 228,240 Z" fill="rgba(217,70,239,0.16)"/>
+          <!-- Coralline Algae (calcified branching pink rhodophyta) -->
+          <path d="M96,240 L92,206 L74,188 M92,206 L108,182 M100,224 L118,210 M84,222 L66,214" fill="none" stroke="rgba(249,168,212,0.44)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">03 // Technical Toolkit</div>
+          <h2 class="section-title">Field Sampling, Wet-Lab &amp; Instrumentation</h2>
+          <p class="section-subtitle">
+            Hands-on competencies spanning open-water marine surveys, water chemistry, microscopy, and geospatial software.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Capabilities</button>
+          <button type="button" class="filter-btn" data-filter="field">Research &amp; Diving</button>
+          <button type="button" class="filter-btn" data-filter="equipment">Sampling Equipment</button>
+          <button type="button" class="filter-btn" data-filter="lab">Instrumentation</button>
+          <button type="button" class="filter-btn" data-filter="software">Software</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal" data-category="field">
+            <div class="skill-head">
+              <h3>Research &amp; Field Skills</h3>
+              <span class="skill-cat">Field &amp; Lab</span>
+            </div>
+            <ul class="skill-list">
+              <li>Seawater sampling, analysis, and underwater photography</li>
+              <li>Seawater snorkelling, biodiversity surveys, and marine benthos collection</li>
+              <li>Zooplankton groupwise identification</li>
+              <li>DO, BOD, Chlorophyll analysis, Total Alkalinity, and Salinity Titration</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal delay-1" data-category="equipment">
+            <div class="skill-head">
+              <h3>Field &amp; Sampling Equipment</h3>
+              <span class="skill-cat">Ocean Gear</span>
+            </div>
+            <ul class="skill-list">
+              <li>Niskin seawater sampler (5 L) &amp; Mayor&rsquo;s water samplers</li>
+              <li>Zooplankton Net and Flowmeter</li>
+              <li>Van-Veen Grab &mdash; benthos sampler</li>
+              <li>Secchi Disk for seawater turbidity</li>
+              <li>Pipe Quadrat and Line Intercept Transect</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal" data-category="lab">
+            <div class="skill-head">
+              <h3>Analytical Instrumentation</h3>
+              <span class="skill-cat">Wet Lab</span>
+            </div>
+            <ul class="skill-list">
+              <li>Double Beam UV-Spectrophotometer (Aqua Mate 8100)</li>
+              <li>Light Microscopy &mdash; Stereo and Compound Microscopes</li>
+              <li>Electrochemical Impedance Spectroscopy (EIS)</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal delay-1" data-category="software">
+            <div class="skill-head">
+              <h3>Software &amp; Mapping Tools</h3>
+              <span class="skill-cat">Digital</span>
+            </div>
+            <div class="software-pills">
+              <span class="soft-badge">MS Word</span>
+              <span class="soft-badge">MS PowerPoint</span>
+              <span class="soft-badge">MS Excel</span>
+              <span class="soft-badge">Google Earth</span>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">
+              Used for coastal site mapping, survey documentation, analytical charting, and scientific presentation decks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 RESEARCH EXPERIENCE & TRAINING ==================== -->
+    <section class="section depth-zone" id="experience" data-depth="65–95m">
+      <div class="depth-cliffs cliff-tier-4" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c4L" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#021726" stop-opacity="0.98"/>
+              <stop offset="80%" stop-color="#052d44" stop-opacity="0.86"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.24"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L138,0 L126,110 L152,220 L132,330 L156,435 L138,530 L160,600 L0,600 Z" fill="url(#c4L)"/>
+          <path d="M126,110 L82,140 M152,220 L92,262 M156,435 L98,472" stroke="rgba(56,189,248,0.28)" stroke-width="1.4" fill="none"/>
+          <text x="12" y="42" class="cliff-m">-70m</text>
+          <text x="12" y="308" class="cliff-m">-82m</text>
+          <text x="12" y="575" class="cliff-m">-95m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c4R" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#021726" stop-opacity="0.98"/>
+              <stop offset="80%" stop-color="#052d44" stop-opacity="0.86"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.24"/>
+            </linearGradient>
+          </defs>
+          <path d="M180,0 L42,0 L54,110 L28,220 L48,330 L24,435 L42,530 L20,600 L180,600 Z" fill="url(#c4R)"/>
+          <path d="M54,110 L98,140 M28,220 L88,262 M24,435 L82,472" stroke="rgba(56,189,248,0.24)" stroke-width="1.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="zone-flora flora-twilight" aria-hidden="true">
+        <svg viewBox="0 0 260 240" class="flora-left">
+          <!-- Deep Coralline & Sea Pen silhouettes -->
+          <path d="M48,240 Q46,168 52,110" fill="none" stroke="rgba(125,211,252,0.22)" stroke-width="3"/>
+          <path d="M50,192 C28,184 22,172 34,166 C42,174 48,184 50,192 Z" fill="rgba(125,211,252,0.18)"/>
+          <path d="M50,164 C74,156 80,144 68,138 C58,146 52,156 50,164 Z" fill="rgba(125,211,252,0.18)"/>
+          <path d="M51,138 C32,130 28,120 38,114 C44,122 49,130 51,138 Z" fill="rgba(167,139,250,0.18)"/>
+        </svg>
+        <svg viewBox="0 0 260 240" class="flora-right">
+          <path d="M210,240 Q212,172 206,118" fill="none" stroke="rgba(94,234,212,0.22)" stroke-width="3"/>
+          <path d="M208,196 C230,188 236,176 224,170 C216,178 210,188 208,196 Z" fill="rgba(94,234,212,0.18)"/>
+          <path d="M208,166 C184,158 178,146 190,140 C200,148 206,158 208,166 Z" fill="rgba(56,189,248,0.18)"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">04 // Research Archive</div>
+          <h2 class="section-title">Internships, Dissertation, Conferences &amp; Service</h2>
+        </div>
+
+        <div class="timeline" id="experienceTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <article class="tl-item featured reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind">Internship</span>
+                  <h3>National Centre for Coastal Research (NCCR), Chennai</h3>
+                </div>
+                <span class="tl-date">June 2026</span>
+              </div>
+              <p>
+                Completed internship entitled <em>&ldquo;Assessment of Seagrass Diversity at the Selected Location Munaikadu and Thonithurai, South East Coast of India&rdquo;</em> under the guidance of <strong>Scientist G Saravanane</strong>, NCCR Chennai.
+              </p>
+            </div>
+          </article>
+
+          <article class="tl-item featured reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind">Dissertation</span>
+                  <h3>Sophisticated Biosciences Laboratory, Chennai</h3>
+                </div>
+                <span class="tl-date">May 5, 2025</span>
+              </div>
+              <p>
+                Conducted research for the dissertation entitled <em>&ldquo;Preparation of Collagen Using Fish Waste&rdquo;</em> under the guidance of the Scientific Head at the Sophisticated Biosciences Laboratory, Chennai.
+              </p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind amber">Conferences</span>
+                  <h3>Participation &amp; Invited Presentations</h3>
+                </div>
+                <span class="tl-date">National Level</span>
+              </div>
+              <ul class="tl-bullets">
+                <li>Participated as a Delegate and presented an Invited Lecture / Paper at the National Seminar on <strong>Conservation and Utilization of Natural Resources</strong>, organized by Syed Ammal Arts and Science College.</li>
+                <li>Presented a lecture on the research work entitled <em>&ldquo;Assessment of Seagrass Diversity at the Selected Location Munaikadu, Southeast Coast of India&rdquo;</em> at the <strong>National Conference on Bio Prospecting</strong>, organized by the Department of Marine and Coastal Studies, Madurai Kamaraj University.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind">Training</span>
+                  <h3>Skill Development Programme &mdash; Madurai Kamaraj University (MKU)</h3>
+                </div>
+                <span class="tl-date">Feb 5–7, 2023</span>
+              </div>
+              <p>
+                Completed a three-day Skill Development Training Programme on <em>Producing Value-Added Products by Using Solar Technologies</em>, organized by the Department of Solar Energy, School of Energy, Environment and Natural Resources, MKU.
+              </p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind">Workshop</span>
+                  <h3>Clown Fish Culture (CFC&rsquo;23) &mdash; JSCMWR</h3>
+                </div>
+                <span class="tl-date">Jan 11, 2023</span>
+              </div>
+              <p>
+                Participated in the one-day training program entitled <em>&ldquo;Clown Fish Culture (CFC&rsquo;23)&rdquo;</em>, organized by the Jehoviah Sharmla Centre for Marine and Wildlife Research (JSCMWR).
+              </p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal">
+            <span class="tl-node" aria-hidden="true"></span>
+            <div class="glass-card tl-card">
+              <div class="tl-top">
+                <div>
+                  <span class="tl-kind amber">Volunteer Recognition</span>
+                  <h3>International Coastal Cleanup Day (ICCD) &mdash; Gulf of Mannar</h3>
+                </div>
+                <span class="tl-date">2022, 2023, 2025, 2026</span>
+              </div>
+              <p>
+                Received a Certificate of Recognition for service as a <strong>Volunteer</strong> in the community cleanup drive and Awareness Programme on Cleanliness in the Gulf of Mannar region during ICCD, hosted by the Department of Marine and Coastal Studies, MKU.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 EDUCATION & BEYOND ==================== -->
+    <section class="section depth-zone" id="education" data-depth="95–110m">
+      <div class="depth-cliffs cliff-tier-5" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c5L" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#02111d" stop-opacity="0.98"/>
+              <stop offset="82%" stop-color="#042438" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#2ef2e2" stop-opacity="0.24"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L152,0 L138,130 L164,260 L144,395 L168,510 L156,600 L0,600 Z" fill="url(#c5L)"/>
+          <path d="M138,130 L84,168 M164,260 L96,306 M168,510 L102,550" stroke="rgba(46,242,226,0.28)" stroke-width="1.5" fill="none"/>
+          <text x="12" y="42" class="cliff-m">-100m</text>
+          <text x="12" y="575" class="cliff-m">-110m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="c5R" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#02111d" stop-opacity="0.98"/>
+              <stop offset="82%" stop-color="#042438" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#2ef2e2" stop-opacity="0.24"/>
+            </linearGradient>
+          </defs>
+          <path d="M180,0 L28,0 L42,130 L16,260 L36,395 L12,510 L24,600 L180,600 Z" fill="url(#c5R)"/>
+          <path d="M42,130 L96,168 M16,260 L84,306 M12,510 L78,550" stroke="rgba(46,242,226,0.24)" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">05 // Academic Foundation</div>
+          <h2 class="section-title">Education, Diving &amp; Extra-Curricular</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="glass-card edu-card reveal">
+            <div class="edu-top">
+              <span class="edu-deg">M.Sc.</span>
+              <span class="edu-year">2025 – 2027 (On-going)</span>
+            </div>
+            <h3>Marine Biology</h3>
+            <p>Madurai Kamaraj University, Madurai, Tamil Nadu, India</p>
+          </div>
+
+          <div class="glass-card edu-card reveal delay-1">
+            <div class="edu-top">
+              <span class="edu-deg">B.Sc.</span>
+              <span class="edu-year">April 2025</span>
+            </div>
+            <h3>Marine Biology</h3>
+            <p>Sethupathy Government Arts and Science College, Ramanathapuram, Tamil Nadu, India</p>
+          </div>
+
+          <div class="glass-card edu-card reveal">
+            <div class="edu-top">
+              <span class="edu-deg">HSC</span>
+              <span class="edu-year">May 2022</span>
+            </div>
+            <h3>Higher Secondary Certificate</h3>
+            <p>C. S. I. Corley Matriculation School, Tambaram, Chennai, Tamil Nadu, India</p>
+          </div>
+
+          <div class="glass-card edu-card reveal delay-1">
+            <div class="edu-top">
+              <span class="edu-deg">SSLC</span>
+              <span class="edu-year">March 2020</span>
+            </div>
+            <h3>Secondary School Leaving Certificate</h3>
+            <p>Shanthinikethan Matriculation Higher Secondary School, Sembakkam, Chennai, Tamil Nadu, India</p>
+          </div>
+        </div>
+
+        <div class="beyond-grid">
+          <div class="glass-card beyond-card reveal">
+            <h3>Extra-Curricular Activities</h3>
+            <div class="chip-grid">
+              <span class="beyond-chip">Underwater Photography &amp; Videography</span>
+              <span class="beyond-chip">Snorkelling</span>
+              <span class="beyond-chip">Social Work</span>
+              <span class="beyond-chip">Drawing</span>
+            </div>
+          </div>
+
+          <div class="glass-card beyond-card reveal delay-1">
+            <h3>Languages Known</h3>
+            <div class="chip-grid">
+              <span class="beyond-chip">Tamil</span>
+              <span class="beyond-chip">Malayalam</span>
+              <span class="beyond-chip">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 CONTACT ==================== -->
+    <section class="section depth-zone" id="contact" data-depth="110–120m">
+      <div class="depth-cliffs cliff-tier-5" aria-hidden="true">
+        <svg class="cliff-left" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <path d="M0,0 L162,0 L146,155 L170,295 L154,430 L176,560 L180,600 L0,600 Z" fill="rgba(2,17,29,0.92)"/>
+          <path d="M162,0 L146,155 L170,295 L154,430 L176,560" stroke="rgba(46,242,226,0.28)" stroke-width="1.5" fill="none"/>
+          <text x="12" y="42" class="cliff-m">-115m</text>
+          <text x="12" y="565" class="cliff-m">-120m</text>
+        </svg>
+        <svg class="cliff-right" viewBox="0 0 180 600" preserveAspectRatio="none">
+          <path d="M180,0 L20,0 L38,160 L12,300 L30,435 L8,565 L0,600 L180,600 Z" fill="rgba(2,17,29,0.92)"/>
+          <path d="M20,0 L38,160 L12,300 L30,435 L8,565" stroke="rgba(46,242,226,0.24)" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">06 // Connect</div>
+          <h2 class="section-title">Open to Research Collaborations &amp; Opportunities</h2>
+          <p class="section-subtitle">
+            Reach out for marine biology internships, seagrass &amp; coral conservation projects, biodiversity surveys, or research assistantships.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-card reveal">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span>Email</span>
+            <strong>anushsk1@gmail.com</strong>
+            <div class="contact-actions">
+              <a href="mailto:anushsk1@gmail.com">Send Email →</a>
+              <button type="button" class="copy-btn" data-copy="anushsk1@gmail.com" data-label="Email copied!">Copy</button>
+            </div>
+          </div>
+
+          <div class="glass-card contact-card reveal delay-1">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span>Phone</span>
+            <strong>+91 9884927384</strong>
+            <div class="contact-actions">
+              <a href="tel:+919884927384">Call Now →</a>
+              <button type="button" class="copy-btn" data-copy="+919884927384" data-label="Phone number copied!">Copy</button>
+            </div>
+          </div>
+
+          <a href="https://www.linkedin.com/in/anush-s-k-726a11299" target="_blank" rel="noopener noreferrer" class="glass-card contact-card reveal delay-2">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <span>LinkedIn</span>
+            <strong>linkedin.com/in/anush-s-k-726a11299</strong>
+            <div class="contact-actions">
+              <span>View Profile →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="glass-card cv-banner reveal">
+          <div>
+            <h3>Download the Complete Academic CV</h3>
+            <p>Formatted 2-page Marine Biology Curriculum Vitae with PADI credentials, fieldwork, and conference presentations.</p>
+          </div>
+          <a href="./assets/Anush_SK_CV_Final.pdf" download class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download CV (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div class="footer-wrap">
+    <svg class="footer-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,28 C260,56 540,0 840,28 C1120,54 1300,14 1440,26 L1440,54 L0,54 Z" fill="rgba(45,212,191,0.1)"/>
+      <path d="M0,38 C320,16 640,54 980,32 C1200,16 1360,40 1440,34 L1440,54 L0,54 Z" fill="rgba(4,34,52,0.92)"/>
+    </svg>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span><strong>Anush S. K.</strong> &bull; M.Sc. Marine Biology &bull; Madurai Kamaraj University</span>
+        <div class="footer-links">
+          <a href="#hero">Back to Surface ↑</a>
+          <a href="https://www.linkedin.com/in/anush-s-k-726a11299" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:anushsk1@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
